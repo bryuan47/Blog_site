@@ -6,7 +6,7 @@ from django.http import Http404
 # Create your views here.
 def post_list(request):
     posts = Post.published.all()
-    return render(request, 'blog/post/list.html',{'posts':posts}) # show only posts that are in published phase 
+    return render(request, 'post/list.html',{'posts':posts}) # show only posts that are in published phase 
 
 def post_detail(request,id):
     post = get_object_or_404(
@@ -16,5 +16,8 @@ def post_detail(request,id):
     )
     return render(
         request,
-        'blog/post/detail.html',
+        'post/detail.html',
         {'post':post})
+
+def home(request):
+    return render (request, 'base.html')
